@@ -22,6 +22,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.data_share_dataset_data_lake_gen2s : (
+        can(regex("^[\\w-]{2,90}$", v.name))
+      )
+    ])
+    error_message = "Dataset name can only contain number, letters, - and _, and must be between 2 and 90 characters long."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_share_dataset_data_lake_gen2s : (
         length(v.file_system_name) > 0
       )
     ])
@@ -43,6 +51,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
