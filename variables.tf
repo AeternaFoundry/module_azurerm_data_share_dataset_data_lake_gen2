@@ -9,6 +9,10 @@ Required:
 Optional:
     - file_path
     - folder_path
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -18,6 +22,11 @@ EOT
     storage_account_id = string
     file_path          = optional(string)
     folder_path        = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

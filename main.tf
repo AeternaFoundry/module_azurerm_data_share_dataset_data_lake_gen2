@@ -7,5 +7,14 @@ resource "azurerm_data_share_dataset_data_lake_gen2" "data_share_dataset_data_la
   storage_account_id = each.value.storage_account_id
   file_path          = each.value.file_path
   folder_path        = each.value.folder_path
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
