@@ -39,6 +39,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.data_share_dataset_data_lake_gen2s : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.share_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_share_dataset_data_lake_gen2s : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.storage_account_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_share_dataset_data_lake_gen2s : (
         length(v.file_system_name) > 0
       )
     ])
@@ -60,6 +76,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
